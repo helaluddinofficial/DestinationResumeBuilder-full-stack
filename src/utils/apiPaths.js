@@ -1,4 +1,4 @@
-export const BASE_URL = "http://localhost:5000";
+export const BASE_URL = "http://localhost:8000";
 
 export const API_PATHS = {
   AUTH: {
@@ -8,12 +8,12 @@ export const API_PATHS = {
   },
   RESUME: {
     CREATE: "/api/resume",
-    GET_ALL_RESUME: "/api/resume",
+    GET_ALL_RESUME: "/api/resume/all",
     GET_BY_ID: (id) => `/api/resume/${id}`,
     UPDATE: (id) => `/api/resume/${id}`,
     UPLOAD_IMAGE: (id) => `/api/resume/${id}/upload-image`,
   },
   IMAGES: {
-    UPLOAD_IMAGE: "/api/auth/upload-image",
+    UPLOAD_IMAGE: "/api/auth/upload",
   },
 };

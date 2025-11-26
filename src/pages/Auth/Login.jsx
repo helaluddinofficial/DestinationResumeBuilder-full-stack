@@ -2,21 +2,21 @@ import React, { useContext, useState } from "react";
 // import { useNavigate } from "react-router-dom";
 import Input from "../../components/Input";
 import { validateEmail, validatePassword } from "../../utils/helper";
-import { UserContext} from "../../context/UserContext";
+import { UserContext } from "../../context/UserContext";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 import { useNavigate } from "react-router-dom";
 
 
-const Login = ({setCurrentPage,setOpenAuthModal}) => {
-  const navigate=useNavigate()
-  const {updateUser}=useContext(UserContext)
+const Login = ({ setCurrentPage, setOpenAuthModal }) => {
+  const navigate = useNavigate()
+  const { updateUser } = useContext(UserContext)
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
   // const navigate = useNavigate();
   // handle form submit
-  const handleSubmit =async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     // Add your login logic here
     if (!validateEmail(email)) {
@@ -28,20 +28,24 @@ const Login = ({setCurrentPage,setOpenAuthModal}) => {
       return;
     }
     // API call
-    try{
-      const response= await axiosInstance.post(API_PATHS.AUTH.LOGIN,{email:email,password:password})
-      const {token}=response.data
-      if(token){
-        localStorage.setItem("token",token)
-        updateUser(response.data)
-        navigate("/dashboard")
+    try {
+      const response = await axiosInstance.post(API_PATHS.AUTH.LOGIN, { email, password });
+      const data = response.data;
+      const token = data?.token;
+      if (token) {
+        localStorage.setItem("token", token);
+        updateUser(data);
+        console.log("login token:", token);
+        navigate("/dashboard");
+      } else {
+        setError("Invalid server response");
       }
 
-    }catch(error){
-      if(error.response && error.response.data.message ){
+    } catch (error) {
+      if (error.response && error.response.data.message) {
         setError(error.response.data.message)
       }
-      else{
+      else {
         setError("something went wrong.please try again.")
       }
 
@@ -53,7 +57,7 @@ const Login = ({setCurrentPage,setOpenAuthModal}) => {
       {" "}
       <h3 className="items-center text-2xl text-blue-700  text-center font-bold"> Welcome Back</h3>
       <p className=" items-center text-2xl text-white text-center font-bold"> Please enter your details to log in</p>
-      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit} method="post">
         <div className="flex flex-col gap-2">
           <label className="font-medium" htmlFor="email">
             Email
@@ -66,7 +70,7 @@ const Login = ({setCurrentPage,setOpenAuthModal}) => {
             label="Email"
           />
         </div>
-         {/* {email && <p className="text-red-500 text-sm">{error}</p>} */}
+        {/* {email && <p className="text-red-500 text-sm">{error}</p>} */}
         <div className="flex flex-col gap-2">
           <label className="font-medium" htmlFor="password">
             Password
@@ -93,7 +97,7 @@ const Login = ({setCurrentPage,setOpenAuthModal}) => {
         Don't have an account?{" "}
         <button
           className="text-blue-500 cursor-pointer"
-          onClick={() => {setCurrentPage("signup"); setOpenAuthModal(true)}}
+          onClick={() => { setCurrentPage("signup"); setOpenAuthModal(true) }}
         >
           Sign Up
         </button>

@@ -1,3 +1,4 @@
+import Helal from "../assets/helal.jpg"
 export const featureData = [
   {
     id: 1,
@@ -36,3 +37,8 @@ export const featureData = [
       " Choose from professionally designed templates to make your resume stand out.",
   },
 ];
+export const userData={
+  name:"Helal Uddin",
+  image:Helal,
+  
+}

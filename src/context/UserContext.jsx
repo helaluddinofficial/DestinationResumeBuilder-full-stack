@@ -18,6 +18,9 @@ const UserProvider = ({ children }) => {
       return;
     }
 
+    // configure axios to include saved token for subsequent requests
+    axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
+
     const fetchUser = async () => {
       try {
         const response = await axiosInstance.get(API_PATHS.AUTH.GET_PROFILE);
@@ -37,6 +40,7 @@ const UserProvider = ({ children }) => {
     setUser(userData);
     if (userData?.token) {
       localStorage.setItem("token", userData.token);
+      axiosInstance.defaults.headers.common.Authorization = `Bearer ${userData.token}`;
     }
     setLoading(false);
   };
@@ -44,6 +48,10 @@ const UserProvider = ({ children }) => {
   const clearUser = () => {
     localStorage.removeItem("token");
     setUser(null);
+    setLoading(false)
+    if (axiosInstance.defaults && axiosInstance.defaults.headers && axiosInstance.defaults.headers.common) {
+      delete axiosInstance.defaults.headers.common.Authorization;
+    }
   };
 
   return (

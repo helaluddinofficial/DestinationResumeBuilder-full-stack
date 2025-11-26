@@ -1,2 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import "tailwindcss"; 
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+/* Comprehensive print/export overrides to strip oklch() and modern colors */
+.printable {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  font-family: "Roboto", system-ui, -apple-system, sans-serif !important;
+  --tw-bg-opacity: 1 !important;
+  --tw-text-opacity: 1 !important;
+  --tw-border-opacity: 1 !important;
+  --tw-shadow: none !important;
+}
+
+.printable * {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.printable h1,
+.printable h2,
+.printable h3,
+.printable h4,
+.printable h5,
+.printable h6,
+.printable p,
+.printable span,
+.printable li,
+.printable a,
+.printable button {
+  color: #000000 !important;
+}
+
+.printable div,
+.printable section,
+.printable article,
+.printable header,
+.printable footer,
+.printable main {
+  background-color: #ffffff !important;
+  border-color: #d1d5db !important; /* gray-300 */
+}
+
+/* Override any Tailwind utility classes that may contain oklch() */
+.printable [class*="bg-"],
+.printable [class*="text-"],
+.printable [class*="border-"],
+.printable [class*="shadow-"] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+}

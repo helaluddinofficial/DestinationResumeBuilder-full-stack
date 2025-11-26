@@ -7,6 +7,9 @@ import EditResume from './pages/ResumeUpdate/Form/EditResume'
 import LandingPage from './pages/ResumeUpdate/LandingPage'
 import ThemeProvider from './context/ThemeContext'
 import UserProvider from './context/UserContext'
+import CreateResume from './components/CreateResume'
+import ResumeTemplates from './pages/ResumeTemplates/ResumeTemplates'
+import HtmlToPdf from './components/HtmlToPdf'
 
 
 const App = () => {
@@ -21,6 +24,9 @@ const App = () => {
           <Route path='/login' element={<Login/>}/>
           <Route path='/signUp' element={<SignUp/>}/>
           <Route path='/dashboard' element={<Dashboard/>}/>
+          <Route path='/download' element={<HtmlToPdf/>}/>
+          <Route path='/create-resume' element={<CreateResume/>}/>
+          <Route path='/resume-templates' element={<ResumeTemplates/>}/>
           <Route path='/edit/:editId' element={<EditResume/>}/>
         </Routes>
       </Router>
